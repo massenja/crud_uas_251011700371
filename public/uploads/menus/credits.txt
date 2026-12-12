@@ -1,0 +1,9 @@
+Wikimedia Commons image sources used in this project:
+
+- Popcorn Confection: https://commons.wikimedia.org/wiki/File:Popcorn_Confection.jpg
+- Mozzarella cheese stick, fries, and nachos platter: https://commons.wikimedia.org/wiki/File:Mozzarella_cheese_stick,_fries,_and_nachos_platter.jpg
+- Coca-Cola glass bottle: https://commons.wikimedia.org/wiki/File:15-09-26-RalfR-WLC-0098_-_Coca-Cola_glass_bottle_(Germany).jpg
+- Iced lemon tea: https://commons.wikimedia.org/wiki/File:Iced_lemon_tea_-_Rawlab_Juice_%26_Tea.jpg
+- Abeles heymann beef hot dog package: https://commons.wikimedia.org/wiki/File:Abeles_heymann_beef_hot_dog_package.jpg
+- Dunkin-Donuts-Chocolate-Glazed: https://commons.wikimedia.org/wiki/File:Dunkin-Donuts-Chocolate-Glazed.jpg
+- French fries, Bistro Burger: https://commons.wikimedia.org/wiki/File:French_fries,_Bistro_Burger,_Montparnasse,_Paris_001.jpg
