@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Layar Kita | Bioskop')
+@section('title', 'Cine man | Bioskop')
 
 @section('page-styles')
 body {
@@ -113,41 +113,21 @@ body {
 }
 
 .coming-image {
-    display: grid;
+    display: block;
+    width: 100%;
     aspect-ratio: 2 / 3;
-    place-items: center;
     border: 1px solid rgba(212, 175, 55, .35);
     border-radius: 8px;
-    background: linear-gradient(145deg, #1E293B, #0F172A 60%, #4a1f2c);
-    color: #D4AF37;
-    text-align: center;
+    object-fit: cover;
 }
 
-.promo-placeholder {
-    display: grid;
-    min-height: 145px;
-    place-items: center;
+.promo-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
     border: 1px solid rgba(212, 175, 55, .3);
     border-radius: 8px;
-    background: linear-gradient(120deg, #1E293B, #334155 55%, #7f1d3f);
-    color: #fff;
-    text-align: center;
-}
-
-.promo-placeholder:nth-child(2) {
-    background: linear-gradient(120deg, #1E293B, #374151 55%, #8a6b22);
-}
-
-.promo-placeholder:nth-child(3) {
-    background: linear-gradient(120deg, #0f3c45, #1E293B 55%, #7f1d3f);
-}
-
-.promo-placeholder span {
-    padding: 1rem 1.4rem;
-    border: 1px dashed rgba(255, 255, 255, .55);
-    border-radius: 6px;
-    font-size: .8rem;
-    letter-spacing: .08em;
+    object-fit: cover;
 }
 
 .shop-choice {
@@ -191,7 +171,7 @@ body {
 @section('content')
 <nav class="navbar navbar-expand-lg navbar-dark shop-nav sticky-top">
     <div class="container">
-        <a class="navbar-brand fw-bold" href="{{ route('home') }}"><i class="bi bi-film text-danger me-2"></i>Layar Kita</a>
+        <a class="navbar-brand fw-bold" href="{{ route('home') }}"><i class="bi bi-film text-danger me-2"></i>Cine man</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#shopNav" aria-controls="shopNav" aria-expanded="false" aria-label="Buka navigasi"><span class="navbar-toggler-icon"></span></button>
         <div class="collapse navbar-collapse" id="shopNav">
             <ul class="navbar-nav mx-auto gap-lg-3">
@@ -220,7 +200,7 @@ body {
                             <img class="home-slide-image" src="{{ asset('uploads/films/'.$film->gambar) }}" alt="Poster {{ $film->judul }}">
                             <div class="container home-slide-content">
                                 <div class="home-slide-copy">
-                                    <p class="gold-text small fw-bold text-uppercase mb-2">LAYAR KITA · SEDANG TAYANG</p>
+                                    <p class="gold-text small fw-bold text-uppercase mb-2">Cine man · SEDANG TAYANG</p>
                                     <h1 class="display-4 fw-bold">{{ $film->judul }}</h1>
                                     <p class="text-white-50">{{ $film->genre }} · {{ $film->tahun_rilis }} · Sutradara {{ $film->sutradara }}</p>
                                     <p class="fw-semibold mb-4">Tiket mulai <span class="gold-text">Rp 40.000</span></p>
@@ -235,7 +215,7 @@ body {
                         <div class="home-slide">
                             <div class="container home-slide-content">
                                 <div class="home-slide-copy">
-                                    <p class="gold-text small fw-bold text-uppercase">LAYAR KITA CINEMA</p>
+                                    <p class="gold-text small fw-bold text-uppercase">Cine man CINEMA</p>
                                     <h1 class="display-4 fw-bold">Siapkan cerita untuk akhir pekanmu.</h1>
                                     <p class="text-white-50">Film pilihan akan tampil di etalase ini.</p>
                                     <a class="btn gold-button btn-lg" href="{{ route('tickets.index') }}">Jelajahi Tiket</a>
@@ -246,8 +226,8 @@ body {
                 @endforelse
             </div>
             @if ($films->count() > 1)
-                <button class="carousel-control-prev" type="button" data-bs-target="#homeCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span><span class="visually-hidden">Sebelumnya</span></button>
-                <button class="carousel-control-next" type="button" data-bs-target="#homeCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span><span class="visually-hidden">Berikutnya</span></button>
+                <button class="carousel-control-prev" type="button" data-bs-target="#homeCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span><span class="visually-hidden"><</span></button>
+                <button class="carousel-control-next" type="button" data-bs-target="#homeCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span><span class="visually-hidden">></span></button>
             @endif
         </div>
     </section>
@@ -280,14 +260,28 @@ body {
         <div class="container">
             <p class="gold-text small fw-bold text-uppercase mb-1">SEGERA HADIR</p>
             <h2 class="fw-bold mb-1">Akan Tayang</h2>
-            <p class="text-white-50 mb-4">Slot poster untuk film mendatang. Ganti placeholder ini dengan materi film pilihan Anda.</p>
+            <p class="text-white-50 mb-4">Poster pilihan untuk film yang akan hadir di layar.</p>
             <div class="d-flex flex-wrap gap-3">
-                @foreach (range(1, 5) as $placeholder)
-                    <div class="coming-card">
-                        <div class="coming-image"><div><i class="bi bi-film fs-2 d-block mb-2"></i><span class="small fw-semibold">POSTER AKAN TAYANG</span></div></div>
-                        <p class="small text-white-50 mt-2 mb-0">Film segera hadir {{ $placeholder }}</p>
-                    </div>
-                @endforeach
+                <div class="coming-card">
+                    <img class="coming-image" src="{{ asset('uploads/films/Avengers_doomsday.jpg') }}" alt="Poster Avengers Doomsday">
+                    <p class="small text-white-50 mt-2 mb-0">Avengers: Doomsday</p>
+                </div>
+                <div class="coming-card">
+                    <img class="coming-image" src="{{ asset('uploads/films/dune.jpg') }}" alt="Poster Dune">
+                    <p class="small text-white-50 mt-2 mb-0">Dune</p>
+                </div>
+                <div class="coming-card">
+                    <img class="coming-image" src="{{ asset('uploads/films/Ghost%20soldier.jpg') }}" alt="Poster Ghost Soldier">
+                    <p class="small text-white-50 mt-2 mb-0">Ghost Soldier</p>
+                </div>
+                <div class="coming-card">
+                    <img class="coming-image" src="{{ asset('uploads/films/hajatan%20setan.jpg') }}" alt="Poster Hajatan Setan">
+                    <p class="small text-white-50 mt-2 mb-0">Hajatan Setan</p>
+                </div>
+                <div class="coming-card">
+                    <img class="coming-image" src="{{ asset('uploads/films/zero%20ad.jpg') }}" alt="Poster Zero A.D.">
+                    <p class="small text-white-50 mt-2 mb-0">Zero A.D.</p>
+                </div>
             </div>
         </div>
     </section>
@@ -299,9 +293,15 @@ body {
                 <a class="btn btn-outline-light btn-sm" href="{{ route('snacks.index') }}">Lihat jajan</a>
             </div>
             <div class="row g-3">
-                @foreach (range(1, 3) as $placeholder)
-                    <div class="col-md-4"><div class="promo-placeholder"><span>AREA FOTO PROMO {{ $placeholder }}</span></div></div>
-                @endforeach
+                <div class="col-md-4">
+                    <img class="promo-image" src="{{ asset('uploads/menus/combo-berdua.jpg') }}" alt="Menu combo berdua">
+                </div>
+                <div class="col-md-4">
+                    <img class="promo-image" src="{{ asset('uploads/menus/popcorn-karamel.jpg') }}" alt="Popcorn karamel">
+                </div>
+                <div class="col-md-4">
+                    <img class="promo-image" src="{{ asset('uploads/menus/nachos-keju.jpg') }}" alt="Nachos keju">
+                </div>
             </div>
         </div>
     </section>
@@ -324,7 +324,7 @@ body {
 
 <footer class="site-footer py-4">
     <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
-        <span><i class="bi bi-film text-danger me-2"></i>Layar Kita Bioskop</span>
+        <span><i class="bi bi-film text-danger me-2"></i>Cine man Bioskop</span>
         <span class="small">Pilih film. Ajak teman. Nikmati ceritanya.</span>
     </div>
 </footer>

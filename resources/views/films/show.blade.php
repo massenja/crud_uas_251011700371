@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
-@section('title', $film->judul.' | Layar Kita')
+@section('title', $film->judul.' | Cine man')
 
 @section('content')
 <nav class="navbar navbar-dark navbar-cinema">
     <div class="container">
-        <a class="navbar-brand fw-bold" href="{{ route('home') }}"><i class="bi bi-film brand-mark me-2"></i>Layar Kita</a>
+        <a class="navbar-brand fw-bold" href="{{ route('home') }}"><i class="bi bi-film brand-mark me-2"></i>Cine man</a>
         <a class="btn btn-outline-light btn-sm" href="{{ route('home') }}">Kembali ke Beranda</a>
     </div>
 </nav>

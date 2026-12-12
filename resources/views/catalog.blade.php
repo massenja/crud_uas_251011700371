@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Pilih Tiket Nonton | Layar Kita')
+@section('title', 'Pilih Tiket Nonton | Cine man')
 
 @section('page-styles')
 body {
@@ -84,7 +84,7 @@ body {
 @section('content')
 <nav class="navbar navbar-expand-lg navbar-dark order-nav sticky-top">
     <div class="container">
-        <a class="navbar-brand fw-bold" href="{{ route('home') }}"><i class="bi bi-film text-danger me-2"></i>Layar Kita</a>
+        <a class="navbar-brand fw-bold" href="{{ route('home') }}"><i class="bi bi-film text-danger me-2"></i>Cine man</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#ticketNav" aria-controls="ticketNav" aria-expanded="false" aria-label="Buka navigasi"><span class="navbar-toggler-icon"></span></button>
         <div class="collapse navbar-collapse" id="ticketNav">
             <ul class="navbar-nav mx-auto gap-lg-3">
@@ -145,7 +145,7 @@ body {
 
 <footer class="page-footer py-4">
     <div class="container d-flex justify-content-between flex-column flex-md-row gap-2">
-        <a class="text-white text-decoration-none" href="{{ route('home') }}"><i class="bi bi-film text-danger me-2"></i>Layar Kita Bioskop</a>
+        <a class="text-white text-decoration-none" href="{{ route('home') }}"><i class="bi bi-film text-danger me-2"></i>Cine man Bioskop</a>
         <a class="text-white-50" href="{{ route('snacks.index') }}">Lanjut pilih jajan bioskop</a>
     </div>
 </footer>

@@ -77,7 +77,7 @@
                 info: 'Menampilkan _START_–_END_ dari _TOTAL_ data',
                 infoEmpty: 'Belum ada data',
                 zeroRecords: 'Data tidak ditemukan',
-                paginate: { previous: 'Sebelumnya', next: 'Berikutnya' }
+                paginate: { previous: '<', next: '>' }
             }
         });
     });

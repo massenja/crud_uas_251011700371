@@ -64,7 +64,7 @@
 @section('content')
 <nav class="navbar navbar-dark booking-nav">
     <div class="container">
-        <a class="navbar-brand fw-bold" href="{{ route('home') }}"><i class="bi bi-film brand-mark me-2"></i>Layar Kita</a>
+        <a class="navbar-brand fw-bold" href="{{ route('home') }}"><i class="bi bi-film brand-mark me-2"></i>Cine man</a>
         <a class="btn btn-outline-light btn-sm" href="{{ route('home') }}">Kembali</a>
     </div>
 </nav>
@@ -94,11 +94,35 @@
                                 <label for="customerName" class="form-label fw-semibold">Nama Pemesan</label>
                                 <input id="customerName" class="form-control" type="text" required>
                             </div>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label for="customerCity" class="form-label fw-semibold">Kota / Kabupaten</label>
+                                    <select id="customerCity" class="form-select" required>
+                                        <option value="" selected disabled>Pilih kota atau kabupaten</option>
+                                        @foreach ($cinemas as $city => $branches)
+                                            <option value="{{ $city }}">{{ $city }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="cinemaBranch" class="form-label fw-semibold">Cabang Bioskop</label>
+                                    <select id="cinemaBranch" class="form-select" required disabled>
+                                        <option value="" selected disabled>Pilih kota terlebih dahulu</option>
+                                        @foreach ($cinemas as $city => $branches)
+                                            <optgroup label="{{ $city }}" data-city="{{ $city }}" hidden>
+                                                @foreach ($branches as $branch)
+                                                    <option value="{{ $branch }}">{{ $branch }}</option>
+                                                @endforeach
+                                            </optgroup>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
                             <div class="mb-4">
                                 <span class="form-label fw-semibold d-block">Jam Tayang</span>
                                 <div class="d-flex flex-wrap gap-2" id="showtimes">
                                     @foreach (['13:00', '15:30', '18:15', '20:45'] as $showtime)
-                                        <button class="btn btn-outline-dark showtime-button {{ $loop->first ? 'active' : '' }}" type="button" data-time="{{ $showtime }}">{{ $showtime }}</button>
+                                        <button class="btn btn-outline-dark showtime-button" type="button" data-time="{{ $showtime }}" disabled>{{ $showtime }}</button>
                                     @endforeach
                                 </div>
                             </div>
@@ -145,9 +169,34 @@
 @section('page-scripts')
 <script>
     $(function () {
-        let selectedTime = '13:00';
+        let selectedTime = '';
         const selectedSeats = new Set();
         const rupiah = (amount) => 'Rp ' + Number(amount).toLocaleString('id-ID');
+        const escapeHtml = (value) => $('<div>').text(value).html();
+
+        $('#customerCity').on('change', function () {
+            const city = $(this).val();
+            const $cinemaBranch = $('#cinemaBranch');
+
+            $cinemaBranch
+                .prop('disabled', !city)
+                .val('')
+                .find('optgroup')
+                .prop('hidden', true)
+                .filter(function () {
+                    return $(this).data('city') === city;
+                })
+                .prop('hidden', false);
+
+            $cinemaBranch.find('option:disabled').text(city ? 'Pilih cabang bioskop' : 'Pilih kota terlebih dahulu');
+            $('.showtime-button').prop('disabled', true).removeClass('active');
+            selectedTime = '';
+        });
+
+        $('#cinemaBranch').on('change', function () {
+            $('.showtime-button').prop('disabled', !$(this).val()).removeClass('active');
+            selectedTime = '';
+        });
 
         $('.showtime-button').on('click', function () {
             $('.showtime-button').removeClass('active');
@@ -173,6 +222,11 @@
 
         $('#ticketForm').on('submit', function (event) {
             event.preventDefault();
+            if (!selectedTime) {
+                alert('Pilih kota, cabang bioskop, dan jam tayang terlebih dahulu.');
+                return;
+            }
+
             if (selectedSeats.size === 0) {
                 alert('Pilih minimal satu kursi.');
                 return;
@@ -180,11 +234,15 @@
 
             const seats = Array.from(selectedSeats).join(', ');
             const quantity = selectedSeats.size;
+            const city = $('#customerCity option:selected').text();
+            const cinema = $('#cinemaBranch option:selected').text();
             $('#receiptDetails').html(
-                '<div class="d-flex justify-content-between mb-2"><span>Nama Pemesan</span><strong>' + $('<div>').text($('#customerName').val()).html() + '</strong></div>' +
+                '<div class="d-flex justify-content-between mb-2"><span>Nama Pemesan</span><strong>' + escapeHtml($('#customerName').val()) + '</strong></div>' +
                 '<div class="d-flex justify-content-between mb-2"><span>Film</span><strong>{{ e($film->judul) }}</strong></div>' +
+                '<div class="d-flex justify-content-between mb-2"><span>Kota</span><strong>' + escapeHtml(city) + '</strong></div>' +
+                '<div class="d-flex justify-content-between mb-2"><span>Bioskop</span><strong>' + escapeHtml(cinema) + '</strong></div>' +
                 '<div class="d-flex justify-content-between mb-2"><span>Jam Tayang</span><strong>' + selectedTime + '</strong></div>' +
-                '<div class="d-flex justify-content-between mb-2"><span>Kursi</span><strong>' + $('<div>').text(seats).html() + '</strong></div>' +
+                '<div class="d-flex justify-content-between mb-2"><span>Kursi</span><strong>' + escapeHtml(seats) + '</strong></div>' +
                 '<div class="d-flex justify-content-between mb-2"><span>Jumlah Tiket</span><strong>' + quantity + '</strong></div>' +
                 '<div class="d-flex justify-content-between border-top pt-2"><span>Total</span><strong>' + rupiah(quantity * 40000) + '</strong></div>'
             );

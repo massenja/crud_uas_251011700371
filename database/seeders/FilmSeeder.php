@@ -55,7 +55,7 @@ class FilmSeeder extends Seeder
                 imagefilledrectangle($image, 32, 32, 567, 867, $background);
                 imagefilledrectangle($image, 32, 650, 567, 867, $accent);
                 imagestring($image, 5, 48, 680, strtoupper($film['judul']), $white);
-                imagestring($image, 3, 48, 710, 'LAYAR KITA BIOSKOP', $white);
+                imagestring($image, 3, 48, 710, 'Cine man BIOSKOP', $white);
                 imagejpeg($image, $path, 88);
                 imagedestroy($image);
             }

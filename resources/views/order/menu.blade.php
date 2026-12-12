@@ -32,7 +32,7 @@
 @section('content')
 <nav class="navbar navbar-dark booking-nav">
     <div class="container">
-        <a class="navbar-brand fw-bold" href="{{ route('home') }}"><i class="bi bi-film brand-mark me-2"></i>Layar Kita</a>
+        <a class="navbar-brand fw-bold" href="{{ route('home') }}"><i class="bi bi-film brand-mark me-2"></i>Cine man</a>
         <a class="btn btn-outline-light btn-sm" href="{{ route('home') }}">Kembali</a>
     </div>
 </nav>

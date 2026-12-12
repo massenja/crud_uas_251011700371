@@ -18,6 +18,12 @@ class CinemaManagementTest extends TestCase
     {
         $this->get(route('admin.dashboard'))
             ->assertRedirect(route('login'));
+
+        $this->get(route('admin.export-pdf'))
+            ->assertRedirect(route('login'));
+
+        $this->get(route('admin.storage-check'))
+            ->assertRedirect(route('login'));
     }
 
     public function test_admin_can_log_in_and_open_dashboard(): void
@@ -55,7 +61,7 @@ class CinemaManagementTest extends TestCase
         $this->assertFileExists(public_path('uploads/menus/popcorn-karamel.jpg'));
     }
 
-    public function test_admin_can_export_combined_pdf_report(): void
+    public function test_admin_can_review_combined_pdf_report_in_browser(): void
     {
         $this->seed();
 
@@ -63,8 +69,19 @@ class CinemaManagementTest extends TestCase
             ->get(route('admin.export-pdf'));
 
         $response->assertOk()
-            ->assertHeader('content-type', 'application/pdf');
+            ->assertHeader('content-type', 'application/pdf')
+            ->assertHeader('content-disposition', 'inline; filename=laporan-bioskop.pdf');
         $this->assertStringStartsWith('%PDF', $response->getContent());
+    }
+
+    public function test_admin_can_check_upload_directories(): void
+    {
+        $response = $this->withSession(['admin_login' => true])
+            ->get(route('admin.storage-check'));
+
+        $response->assertOk()
+            ->assertSeeText('Film uploads: OK (write/read/delete)')
+            ->assertSeeText('Menu uploads: OK (write/read/delete)');
     }
 
     public function test_public_detail_and_admin_catalog_pages_render(): void
@@ -122,7 +139,22 @@ class CinemaManagementTest extends TestCase
             ->assertOk()
             ->assertSee('13:00')
             ->assertSee('A1')
-            ->assertSee($film->judul);
+            ->assertSee($film->judul)
+            ->assertSee('id="customerCity"', false)
+            ->assertSee('id="cinemaBranch"', false)
+            ->assertSee('Jakarta Pusat')
+            ->assertSee('Jakarta Selatan')
+            ->assertSee('Jakarta Barat')
+            ->assertSee('Jakarta Timur')
+            ->assertSee('Jakarta Utara')
+            ->assertSee('Bogor')
+            ->assertSee('Depok')
+            ->assertSee('Tangerang')
+            ->assertSee('Tangerang Selatan')
+            ->assertSee('Bekasi')
+            ->assertSee('Cine man Blok M')
+            ->assertSee('Cine man Botani Square')
+            ->assertSee('Cine man Summarecon Mall Bekasi');
 
         $this->get(route('order.menu', $menu->getKey()))
             ->assertOk()

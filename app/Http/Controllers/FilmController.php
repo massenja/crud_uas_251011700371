@@ -44,7 +44,20 @@ class FilmController extends Controller
     {
         $film = Film::findOrFail($id);
 
-        return view('order.film', compact('film'));
+        $cinemas = [
+            'Jakarta Pusat' => ['Cine man Grand Indonesia'],
+            'Jakarta Selatan' => ['Cine man Blok M', 'Cine man Pondok Indah'],
+            'Jakarta Barat' => ['Cine man Central Park', 'Cine man Puri Indah'],
+            'Jakarta Timur' => ['Cine man AEON Jakarta Garden City'],
+            'Jakarta Utara' => ['Cine man Kelapa Gading'],
+            'Bogor' => ['Cine man Botani Square'],
+            'Depok' => ['Cine man Margo City'],
+            'Tangerang' => ['Cine man Tangcity Mall'],
+            'Tangerang Selatan' => ['Cine man Bintaro Jaya Xchange'],
+            'Bekasi' => ['Cine man Summarecon Mall Bekasi'],
+        ];
+
+        return view('order.film', compact('film', 'cinemas'));
     }
 
     public function orderMenu(int $id): View
@@ -319,7 +332,52 @@ class FilmController extends Controller
         return redirect()->route('admin.menus.index')->with('success', 'Menu berhasil dihapus.');
     }
 
-    public function exportPdf(): View|Response|RedirectResponse
+    public function storageCheck(): Response
+    {
+        if ($redirect = $this->adminGuard()) {
+            return $redirect;
+        }
+
+        $directories = [
+            'Film uploads' => public_path('uploads/films'),
+            'Menu uploads' => public_path('uploads/menus'),
+        ];
+        $results = [];
+        $allPassed = true;
+
+        foreach ($directories as $label => $directory) {
+            $this->ensureUploadDirectory($directory);
+
+            if (! is_dir($directory) || ! is_writable($directory)) {
+                $results[] = $label.': not writable';
+                $allPassed = false;
+
+                continue;
+            }
+
+            $testPath = $directory.DIRECTORY_SEPARATOR.'.storage-check-'.bin2hex(random_bytes(8));
+            $contents = bin2hex(random_bytes(16));
+            $written = false;
+            $readable = false;
+            $deleted = false;
+
+            try {
+                $written = file_put_contents($testPath, $contents, LOCK_EX) === strlen($contents);
+                $readable = $written && file_get_contents($testPath) === $contents;
+            } finally {
+                $deleted = ! file_exists($testPath) || unlink($testPath);
+            }
+
+            $passed = $written && $readable && $deleted;
+            $results[] = $label.': '.($passed ? 'OK (write/read/delete)' : 'FAILED');
+            $allPassed = $allPassed && $passed;
+        }
+
+        return response(implode(PHP_EOL, $results), $allPassed ? 200 : 500)
+            ->header('Content-Type', 'text/plain; charset=UTF-8');
+    }
+
+    public function exportPdf(): Response
     {
         if ($redirect = $this->adminGuard()) {
             return $redirect;
@@ -329,8 +387,9 @@ class FilmController extends Controller
         $menus = Menu::orderBy('nama_menu')->get();
 
         return Pdf::loadView('admin.export-pdf', compact('films', 'menus'))
+            ->setOption('dpi', 72)
             ->setPaper('a4', 'portrait')
-            ->download('laporan-bioskop.pdf');
+            ->stream('laporan-bioskop.pdf');
     }
 
     private function adminGuard(): ?RedirectResponse

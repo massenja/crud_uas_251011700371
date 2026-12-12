@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Login Admin | Layar Kita')
+@section('title', 'Login Admin | Cine man')
 
 @section('content')
 <main class="min-vh-100 d-flex align-items-center py-5">
@@ -9,9 +9,8 @@
             <div class="col-sm-10 col-md-6 col-lg-4">
                 <div class="card border-0 shadow rounded-4">
                     <div class="card-body p-4 p-lg-5">
-                        <a class="text-decoration-none fw-bold text-dark" href="{{ route('home') }}"><i class="bi bi-film brand-mark me-2"></i>Layar Kita</a>
+                        <a class="text-decoration-none fw-bold text-dark" href="{{ route('home') }}"><i class="bi bi-film brand-mark me-2"></i>Cine man</a>
                         <h1 class="h3 fw-bold mt-4">Login Admin</h1>
-                        <p class="text-secondary mb-4">Masuk untuk mengelola katalog bioskop.</p>
                         @if ($errors->any())
                             <div class="alert alert-danger" role="alert">{{ $errors->first() }}</div>
                         @endif
@@ -29,7 +28,7 @@
                             </div>
                             <button class="btn btn-crimson w-100" type="submit">Masuk</button>
                         </form>
-                        <a href="">user: admin pass: admin</a>
+                        <p class="text-center small text-secondary mt-3">user: admin pass: admin</p>
                         <a class="d-block text-center small text-secondary text-decoration-none mt-4" href="{{ route('home') }}">Kembali ke halaman depan</a>
                     </div>
                 </div>

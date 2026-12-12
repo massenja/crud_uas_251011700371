@@ -29,4 +29,5 @@ Route::get('/admin/menus/{menu}/edit', [FilmController::class, 'menuEdit'])->nam
 Route::put('/admin/menus/{menu}', [FilmController::class, 'menuUpdate'])->name('admin.menus.update');
 Route::delete('/admin/menus/{menu}', [FilmController::class, 'menuDestroy'])->name('admin.menus.destroy');
 
+Route::get('/admin/storage-check', [FilmController::class, 'storageCheck'])->name('admin.storage-check');
 Route::get('/admin/export-pdf', [FilmController::class, 'exportPdf'])->name('admin.export-pdf');
