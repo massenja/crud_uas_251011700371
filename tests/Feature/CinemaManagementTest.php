@@ -120,6 +120,10 @@ class CinemaManagementTest extends TestCase
             ->assertSee(route('tickets.index'))
             ->assertSee(route('snacks.index'))
             ->assertSee($film->judul)
+            ->assertSee(
+                'class="home-card-link" href="'.route('order.film', $film->getKey()).'" aria-label="Pesan tiket film: '.$film->judul.'"',
+                false,
+            )
             ->assertDontSee($menu->nama_menu);
 
         $this->get(route('catalog'))

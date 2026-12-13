@@ -46,6 +46,7 @@
                         <option value="Horror" @selected(old('genre', $item?->genre) === 'Horror')>Horror</option>
                         <option value="Drama" @selected(old('genre', $item?->genre) === 'Drama')>Drama</option>
                         <option value="Sci-Fi" @selected(old('genre', $item?->genre) === 'Sci-Fi')>Sci-Fi</option>
+                        <option value="Animation" @selected(old('genre', $item?->genre) === 'Animation')>Animation</option>
                     </select>
                     @error('genre')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
                 </div>

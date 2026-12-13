@@ -75,12 +75,30 @@ body {
 }
 
 .home-card {
+    position: relative;
     width: 15rem;
     flex-shrink: 0;
     overflow: hidden;
     border: 0;
     border-radius: 9px;
     color: #0F172A;
+}
+
+.home-card-link {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: inherit;
+}
+
+.home-card-link:focus-visible {
+    outline: 3px solid #D4AF37;
+    outline-offset: -3px;
+}
+
+.home-card .btn {
+    position: relative;
+    z-index: 2;
 }
 
 .home-poster {
@@ -241,6 +259,7 @@ body {
             <div class="d-flex overflow-x-auto gap-3 pb-3 home-row">
                 @forelse ($films as $film)
                     <article class="card home-card">
+                        <a class="home-card-link" href="{{ route('order.film', $film->getKey()) }}" aria-label="Pesan tiket film: {{ $film->judul }}"></a>
                         <img class="home-poster" src="{{ asset('uploads/films/'.$film->gambar) }}" alt="Poster {{ $film->judul }}">
                         <div class="card-body">
                             <span class="badge rounded-pill bg-danger mb-2">{{ $film->genre }}</span>
@@ -281,6 +300,10 @@ body {
                 <div class="coming-card">
                     <img class="coming-image" src="{{ asset('uploads/films/zero%20ad.jpg') }}" alt="Poster Zero A.D.">
                     <p class="small text-white-50 mt-2 mb-0">Zero A.D.</p>
+                </div>
+                <div class="coming-card">
+                    <img class="coming-image" src="{{ asset('uploads/films/above_below.jpg') }}" alt="Poster Above & Below">
+                    <p class="small text-white-50 mt-2 mb-0">Above & Below</p>
                 </div>
             </div>
         </div>
